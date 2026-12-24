@@ -38,3 +38,5 @@ Tổng diện tích thuộc tính nguồn khoảng 17,4415 ha; tổng diện tí
 
 ## 5. Định hướng bản chính thức
 Với quy mô dữ liệu hàng trăm nghìn đến một triệu thửa, cần triển khai backend FastAPI, PostgreSQL/PostGIS, quy trình nạp GDAL/OGR, phân quyền người dùng và vector tiles (MapLibre/Martin). Không nên tải toàn bộ GeoJSON lớn vào trình duyệt.
+
+- Khi định vị hoặc bấm trực tiếp vào thửa trên bản đồ, Popup thông tin thửa tự mở ngay tại vị trí thửa.

@@ -4,3 +4,15 @@
 @media(max-width:520px){.audit-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.gis-summary-panel .panel-head{align-items:flex-start;gap:8px}.audit-metric b{font-size:14px}}
 
 .selector-label{display:block;font-size:9px;font-weight:750;color:#637789;margin:9px 0 5px;letter-spacing:.3px}.locate-btn{width:100%;margin:2px 0 7px;padding:10px}.selector-hint{font-size:9px;color:#0d8177;line-height:1.5;background:#eff9f7;border-radius:6px;padding:8px;margin:0 0 14px}.layer-heading{border-top:1px solid #e8eef2;padding-top:13px;margin-top:8px}.map-tools .field:disabled{background:#f3f6f8;color:#9aa6b2;cursor:not-allowed}
+
+/* Popup thông tin thửa đất trên bản đồ */
+.parcel-map-popup .leaflet-popup-content-wrapper{border-radius:11px;padding:0;box-shadow:0 8px 28px #102b4630}
+.parcel-map-popup .leaflet-popup-content{margin:0;width:260px!important;max-width:calc(100vw - 70px);font-family:Inter,system-ui,sans-serif}
+.parcel-popup{padding:13px 14px 12px;color:#172b3a}
+.popup-kicker{font-size:8px;letter-spacing:1.4px;color:#0d9488;font-weight:800;margin-bottom:4px}
+.popup-title{font-size:16px;font-weight:800;color:#102b46;margin-bottom:9px}
+.popup-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid #edf1f4;font-size:10px}
+.popup-row span{color:#718096;flex:0 0 42%}.popup-row b{color:#173d5c;text-align:right;overflow-wrap:anywhere}
+.popup-area{background:#eff8f6;border-radius:7px;padding:8px 9px;margin-top:8px}
+.popup-area small{display:block;font-size:8px;color:#718096;margin-top:3px}
+.popup-area b{display:block;color:#087d74;font-size:12px;margin:1px 0 4px}
