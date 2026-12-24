@@ -1,0 +1,9 @@
+{
+  "name": "THỦY LỢI AI - Quản lý bản đồ diện tích",
+  "short_name": "QL bản đồ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6f9",
+  "theme_color": "#102b46",
+  "icons": []
+}

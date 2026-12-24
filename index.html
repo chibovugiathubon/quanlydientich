@@ -1,1 +1,65 @@
-
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b46"><link rel="manifest" href="manifest.webmanifest">
+<title>THỦY LỢI AI | Quản lý bản đồ diện tích</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="brandmark">TL</div><div><b>THỦY LỢI AI</b><small>HỆ THỐNG QUẢN LÝ BẢN ĐỒ DIỆN TÍCH</small></div></div>
+ <div class="head-actions"><span id="saveState" class="save-state">● Dữ liệu lưu trên thiết bị</span><button class="btn btn-light" id="importBtn">＋ Nhập dữ liệu</button></div>
+</header>
+<nav class="tabs">
+ <button class="tab active" data-tab="overview">Tổng quan bản đồ</button>
+ <button class="tab" data-tab="parcels">Danh sách thửa</button>
+ <button class="tab" data-tab="data">Quản lý dữ liệu</button>
+</nav>
+<main>
+<section id="overview" class="page active">
+ <div class="page-title"><div><div class="eyebrow">KHÔNG GIAN GIS</div><h1>Bản đồ quản lý diện tích</h1><p>Theo dõi thửa đất, vùng tưới và các lớp dữ liệu thủy lợi trên cùng một nền bản đồ.</p></div><div class="title-actions"><button id="fitBtn" class="btn btn-outline">⌖ Toàn cảnh</button><button id="exportGeo" class="btn btn-primary">Xuất GeoJSON</button></div></div>
+ <div class="metrics">
+  <article class="metric"><span>Tổng diện tích theo nguồn</span><strong id="mSource">—</strong><small>Chỉ tiêu diện tích thuộc tính</small></article>
+  <article class="metric"><span>Diện tích hình học</span><strong id="mGeom">—</strong><small>Tính từ tọa độ bản đồ</small></article>
+  <article class="metric"><span>Số đối tượng</span><strong id="mCount">—</strong><small>Điểm, tuyến và vùng</small></article>
+  <article class="metric"><span>Số thửa khác nhau</span><strong id="mUnique">—</strong><small>Đếm theo số tờ + số thửa</small></article>
+ </div>
+ <div class="map-layout">
+  <aside class="panel map-tools">
+   <div class="panel-head"><h3>Lớp dữ liệu</h3><span class="dot-live">● Đang hiển thị</span></div>
+   <input id="mapSearch" class="field" placeholder="Tìm số thửa, chủ sử dụng…">
+   <select id="mapPurpose" class="field"><option value="">Tất cả mục đích sử dụng</option><option value="L">L – Đất trồng lúa</option><option value="M">M – Đất chuyên dùng</option><option value="NTTS">NTTS – Nuôi trồng thủy sản</option></select>
+   <div class="layer-row"><span class="layer-swatch"></span><div><b>Tờ 14 – Điện Thắng</b><small id="layerCount">281 đối tượng</small></div><label class="switch"><input id="sampleToggle" type="checkbox" checked><i></i></label></div>
+   <div class="legend"><b>Chú giải</b><div><i class="legend-box"></i> Ranh giới thửa</div><div><i class="legend-line"></i> Đối tượng tuyến</div><div><i class="legend-point"></i> Công trình / điểm</div></div>
+   <div class="notice"><b>Lưu ý diện tích</b><p>Diện tích tính từ hình học và diện tích hồ sơ được giữ riêng. Không tự động thay thế số liệu địa chính.</p></div>
+  </aside>
+  <div class="map-panel"><div id="map"></div><div class="map-legend-top"><span>🗺️ BẢN ĐỒ SỐ</span><button id="baseBtn" class="map-btn">Vệ tinh</button></div></div>
+  <aside class="panel detail-panel"><div class="panel-head"><h3>Thông tin đối tượng</h3><span class="tag" id="selectedTag">CHƯA CHỌN</span></div><div id="detail"><div class="empty-state"><div class="empty-icon">⌖</div><b>Chọn một thửa đất trên bản đồ</b><p>Thông tin chủ sử dụng, diện tích và mục đích sử dụng sẽ hiển thị tại đây.</p></div></div></aside>
+ </div>
+</section>
+<section id="parcels" class="page">
+ <div class="page-title"><div><div class="eyebrow">DANH MỤC ĐỐI TƯỢNG</div><h1>Danh sách thửa đất</h1><p>Tìm kiếm, lọc và rà soát thuộc tính từng thửa trong dữ liệu đã nạp.</p></div><div class="title-actions"><button id="exportCsv" class="btn btn-primary">Xuất danh sách CSV</button></div></div>
+ <div class="table-tools"><input id="tableSearch" class="field" placeholder="Tìm số thửa, chủ sử dụng…"><select id="tablePurpose" class="field"><option value="">Tất cả mục đích</option><option value="L">L – Đất trồng lúa</option><option value="M">M – Đất chuyên dùng</option><option value="NTTS">NTTS – Nuôi trồng thủy sản</option></select><span id="tableCount" class="muted"></span></div>
+ <div class="table-wrap"><table><thead><tr><th>TỜ</th><th>SỐ THỬA</th><th>CHỦ SỬ DỤNG</th><th>MỤC ĐÍCH</th><th>DIỆN TÍCH NGUỒN (m²)</th><th>DIỆN TÍCH HÌNH HỌC (m²)</th><th></th></tr></thead><tbody id="parcelRows"></tbody></table></div>
+ <div class="table-foot">Chọn một dòng để định vị thửa trên bản đồ. Dữ liệu gốc được giữ nguyên; các chỉnh sửa thuộc tính được lưu trên thiết bị.</div>
+</section>
+<section id="data" class="page">
+ <div class="page-title"><div><div class="eyebrow">NHẬP / XUẤT / KIỂM SOÁT</div><h1>Quản lý dữ liệu GIS</h1><p>Quản lý các bộ dữ liệu đang lưu trên thiết bị và bổ sung nguồn dữ liệu mới.</p></div><button id="importBtn2" class="btn btn-primary">＋ Nhập dữ liệu</button></div>
+ <div class="data-grid">
+  <div class="panel"><h3>Nhập dữ liệu</h3><p>Hỗ trợ KMZ, KML, GeoJSON. Có thể chọn nhiều tệp cùng lúc.</p><button id="importBtn3" class="btn btn-primary">Chọn tệp từ máy tính</button><div class="small-note">Với Shapefile, hãy chuyển sang GeoJSON trước khi nhập ở phiên bản này.</div></div>
+  <div class="panel"><h3>Bộ dữ liệu hiện có</h3><div id="datasetList"></div></div>
+  <div class="panel"><h3>Kiểm tra dữ liệu Tờ 14</h3><div class="check-line"><span>Đối tượng đọc được</span><b>281</b></div><div class="check-line"><span>Polygon</span><b>280</b></div><div class="check-line"><span>MultiPolygon</span><b>1</b></div><div class="check-line"><span>Số thửa khác nhau</span><b>241</b></div><div class="check-line"><span>Số hiệu thửa bị lặp</span><b>31</b></div><div class="check-line warning"><span>Chênh lệch tổng diện tích hình học / nguồn</span><b>+8,56%</b></div></div>
+  <div class="panel"><h3>Sao lưu và khôi phục</h3><p>Xuất toàn bộ dữ liệu đang quản lý thành GeoJSON để lưu trữ hoặc chuyển sang máy khác.</p><button id="exportAll" class="btn btn-outline">Xuất toàn bộ dữ liệu</button><div class="small-note">Dữ liệu được lưu trong trình duyệt của thiết bị hiện tại. Nên xuất bản sao lưu định kỳ.</div></div>
+ </div>
+</section>
+</main>
+<footer><span>THỦY LỢI AI · QUẢN LÝ BẢN ĐỒ DIỆN TÍCH</span><span>Phiên bản thử nghiệm 1.0 · Dữ liệu mẫu Tờ 14 – Điện Thắng</span></footer>
+<input id="fileInput" type="file" accept=".kmz,.kml,.geojson,.json" multiple hidden>
+<div id="toast" class="toast"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tmcw/togeojson@5.8.1/dist/togeojson.umd.js"></script>
+<script src="app.js"></script>
+</body></html>
