@@ -16,7 +16,10 @@ Có thể dùng VS Code và tiện ích Live Server. Không nên mở trực ti�
 - Thống kê diện tích theo thuộc tính nguồn và diện tích tính từ hình học.
 - Tìm kiếm số thửa, chủ sử dụng; lọc theo mục đích sử dụng.
 - Bảng danh sách thửa, chọn dòng để định vị trên bản đồ.
+- Định vị thửa theo 3 cấp Đơn vị/địa bàn → Tờ bản đồ → Số thửa; tự động zoom và mở thông tin thửa.
 - Xem thuộc tính của đối tượng.
+- Thống kê động toàn bộ bộ dữ liệu: số đối tượng, Polygon, MultiPolygon, số thửa khác nhau, mã thửa lặp, diện tích nguồn và diện tích hình học.
+- Cảnh báo sơ bộ đối tượng thiếu hình học hoặc hình học cần rà soát.
 - Xuất GeoJSON và CSV.
 - Lưu dữ liệu trong IndexedDB trên trình duyệt; đóng/mở lại vẫn còn trên cùng thiết bị/trình duyệt.
 - Có cấu hình PWA cơ bản để có thể cài như ứng dụng khi triển khai qua HTTPS hoặc localhost.
